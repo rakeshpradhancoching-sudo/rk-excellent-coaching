@@ -1,0 +1,215 @@
+<div id="mil-odia-50-fixed" style="font-family:'Nirmala UI','Kalinga',Arial,sans-serif;max-width:900px;width:100%;margin:12px auto;color:#111827;line-height:1.7;box-sizing:border-box;padding:0 6px;">
+
+  <div style="background:#1e3a8a;color:#ffffff;padding:18px;border-radius:10px;margin-bottom:14px;">
+    <div style="font-size:20px;font-weight:bold;margin-bottom:6px;">ଦଶମ ଶ୍ରେଣୀ MIL ଓଡ଼ିଆ — ମକ୍ ଟେଷ୍ଟ (୫୦ ପ୍ରଶ୍ନ)</div>
+    <div style="font-size:14px;margin-bottom:10px;">ବନ୍ଦେ ଉତ୍କଳ ଜନନୀ, ଭୀମଙ୍କ ସିଂଘନାଦ ରଡି, ରାଘବଙ୍କ ଲଙ୍କା ଯାତ୍ରାନୁକୂଳ ଓ ମଙ୍ଗଳେ ଅଇଲା ଉଷା</div>
+    <div style="font-size:13.5px;background:rgba(255,255,255,0.16);padding:8px 12px;border-radius:6px;display:inline-block;">
+      ମୋଟ ପ୍ରଶ୍ନ: <b>୫୦</b> | ମୋଟ ମାର୍କ: <b>୫୦</b> | ଲକ୍ଷ୍ୟ: <b>୮୦% (୪୦/୫୦)</b>
+    </div>
+  </div>
+
+  <div style="background:#ecfdf5;border-left:4px solid #059669;padding:11px 14px;border-radius:6px;margin-bottom:16px;font-size:14px;color:#065f46;font-weight:bold;">
+    ସମସ୍ତ ୫୦ଟି ପ୍ରଶ୍ନର ଉତ୍ତର ବାଛନ୍ତୁ ଏବଂ "Submit &amp; View Score Card" ବଟନ୍ ଦବାନ୍ତୁ। ସବମିଟ୍ କଲା ପରେ ହିଁ Score Card ଓ Answer Key ଦେଖାଯିବ।
+  </div>
+
+  <div id="milOdia50QuestionsBox"></div>
+
+  <div style="margin:20px 0;">
+    <button type="button" onclick="milOdia50Submit()" style="background:#059669;color:#ffffff;border:none;padding:12px 20px;border-radius:7px;font-size:15px;font-weight:bold;cursor:pointer;margin-right:10px;margin-bottom:8px;">Submit &amp; View Score Card</button>
+    <button type="button" onclick="milOdia50Reset()" style="background:#d97706;color:#ffffff;border:none;padding:12px 18px;border-radius:7px;font-size:15px;font-weight:bold;cursor:pointer;margin-bottom:8px;">Reset Test</button>
+  </div>
+
+  <div id="milOdia50ResultBox" style="display:none;background:#ffffff;border:2px solid #1e3a8a;border-radius:10px;padding:18px;margin-top:16px;font-size:15px;"></div>
+
+</div>
+
+<script>
+(function() {
+  var qData = [
+    {sec:"ବିଭାଗ ୧: ବନ୍ଦେ ଉତ୍କଳ ଜନନୀ", q:"୧. 'ବନ୍ଦେ ଉତ୍କଳ ଜନନୀ' ଗୀତର କବି କିଏ?", opts:["କାନ୍ତକବି ଲକ୍ଷ୍ମୀକାନ୍ତ ମହାପାତ୍ର","ଫକୀର ମୋହନ ସେନାପତି","ଗଙ୍ଗାଧର ମେହେର","ରାଧାନାଥ ରାୟ"], ans:"A"},
+    {sec:"ବିଭାଗ ୧: ବନ୍ଦେ ଉତ୍କଳ ଜନନୀ", q:"୨. 'ବନ୍ଦେ ଉତ୍କଳ ଜନନୀ'ରେ ଉତ୍କଳ ପ୍ରଦେଶ କାହା ଦ୍ୱାରା ପରିପୂର୍ଣ୍ଣ ବୋଲି କୁହାଯାଇଛି?", opts:["ପୂର୍ଣ୍ଣ ତୀର୍ଥ ଚୟ ଓ ପ୍ରାକୃତିକ ସୌନ୍ଦର୍ଯ୍ୟରେ","କେବଳ ମରୁଭୂମିରେ","କେବଳ ଶୀତଳ ପବନରେ","କେବଳ ପଥର ପାହାଡ଼ରେ"], ans:"A"},
+    {sec:"ବିଭାଗ ୧: ବନ୍ଦେ ଉତ୍କଳ ଜନନୀ", q:"୩. ଉତ୍କଳ ଜନନୀ କାହା ଦ୍ୱାରା ଉଦ୍ଭାସିତ?", opts:["ଜ୍ଞାନ ବିଜ୍ଞାନ ଦ୍ୱାରା","ଅଜ୍ଞାନ ଦ୍ୱାରା","ଭୟ ଦ୍ୱାରା","ଅଳସତା ଦ୍ୱାରା"], ans:"A"},
+    {sec:"ବିଭାଗ ୧: ବନ୍ଦେ ଉତ୍କଳ ଜନନୀ", q:"୪. କବିତାରେ ଉତ୍କଳର କେଉଁ ସମୁଦ୍ର ଓ ଉପକୂଳ କଥା ଆସିଛି?", opts:["ମହୋଦଧି ଓ ବେଳାଭୂମି","ଲୋହିତ ସାଗର","କୃଷ୍ଣ ସାଗର","ଆରବ ସାଗର"], ans:"A"},
+    {sec:"ବିଭାଗ ୧: ବନ୍ଦେ ଉତ୍କଳ ଜନନୀ", q:"୫. ଉତ୍କଳର ମାଟି କାହାର ଭୂମି ଭାବେ ବର୍ଣ୍ଣିତ ହୋଇଛି?", opts:["ବୀରମାନଙ୍କ ଭୂମି","କୃତଘ୍ନମାନଙ୍କ ଭୂମି","ଶତ୍ରୁମାନଙ୍କ ଭୂମି","ଅଜ୍ଞାତ ଭୂମି"], ans:"A"},
+    {sec:"ବିଭାଗ ୧: ବନ୍ଦେ ଉତ୍କଳ ଜନନୀ", q:"୬. 'ଜନନୀ' ଶବ୍ଦର ଅର୍ଥ କ'ଣ?", opts:["ମାତା / ମାତୃଭୂମି","ଭଉଣୀ","କନ୍ୟା","ସଖୀ"], ans:"A"},
+    {sec:"ବିଭାଗ ୧: ବନ୍ଦେ ଉତ୍କଳ ଜନନୀ", q:"୭. 'ବନ୍ଦେ ଉତ୍କଳ ଜନନୀ' କେଉଁ ଭାବର କବିତା?", opts:["ଦେଶପ୍ରେମ ଓ ମାତୃଭୂମି ଭକ୍ତି","ହାସ୍ୟରସ","କରୁଣ ଗୀତ","ପ୍ରଣୟ ଗୀତ"], ans:"A"},
+    {sec:"ବିଭାଗ ୧: ବନ୍ଦେ ଉତ୍କଳ ଜନନୀ", q:"୮. 'ବନ୍ଦେ ଉତ୍କଳ ଜନନୀ'କୁ ଓଡ଼ିଶାର ରାଜ୍ୟ ସଙ୍ଗୀତ ମାନ୍ୟତା କେବେ ମିଳିଥିଲା?", opts:["୨୦୨୦ ମସିହାରେ","୧୯୪୭ ମସିହାରେ","୧୯୬୦ ମସିହାରେ","୧୯୯୦ ମସିହାରେ"], ans:"A"},
+    {sec:"ବିଭାଗ ୧: ବନ୍ଦେ ଉତ୍କଳ ଜନନୀ", q:"୯. କାନ୍ତକବି ଲକ୍ଷ୍ମୀକାନ୍ତ ମହାପାତ୍ର କେଉଁ ସାହିତ୍ୟ ଧାରାର କବି?", opts:["ଆଧୁନିକ ଓଡ଼ିଆ ସାହିତ୍ୟ","ପ୍ରାଚୀନ ପଞ୍ଚସଖା ଯୁଗ","ରୀତି ଯୁଗ","ବୈଦିକ ଯୁଗ"], ans:"A"},
+    {sec:"ବିଭାଗ ୧: ବନ୍ଦେ ଉତ୍କଳ ଜନନୀ", q:"୧୦. 'ବନ୍ଦେ ଉତ୍କଳ ଜନନୀ' ଗୀତ ପଢ଼ିଲେ ଓଡ଼ିଆମାନଙ୍କ ମନରେ କ'ଣ ଜାଗ୍ରତ ହୁଏ?", opts:["ଦେଶପ୍ରେମ, ଏକତା ଓ ସାଂସ୍କୃତିକ ଗୌରବ","ହୀନମନ୍ୟତା","ବିବାଦ","ଉଦାସୀନତା"], ans:"A"},
+    {sec:"ବିଭାଗ ୧: ବନ୍ଦେ ଉତ୍କଳ ଜନନୀ", q:"୧୧. 'ଉତ୍କଳ' ଶବ୍ଦ କାହାକୁ ବୁଝାଏ?", opts:["ଓଡ଼ିଶା ପ୍ରଦେଶକୁ","ଉତ୍ତର ଭାରତକୁ","ଦକ୍ଷିଣ ସାଗରକୁ","ପଶ୍ଚିମ ବନକୁ"], ans:"A"},
+    {sec:"ବିଭାଗ ୧: ବନ୍ଦେ ଉତ୍କଳ ଜନନୀ", q:"୧୨. କବିତାରେ ଉତ୍କଳର ପ୍ରକୃତି କିପରି ଦେଖାଯାଏ?", opts:["ସବୁଜ, ସୁନ୍ଦର ଓ ମନୋରମ","ଶୁଷ୍କ ଓ ଉଜାଡ଼","ଅନ୍ଧକାରମୟ","ବର୍ଫାବୃତ"], ans:"A"},
+
+    {sec:"ବିଭାଗ ୨: ଭୀମଙ୍କ ସିଂଘନାଦ ରଡି", q:"୧୩. 'ଭୀମଙ୍କ ସିଂଘନାଦ ରଡି' କେଉଁ ମହାକାବ୍ୟ ସହିତ ଜଡ଼ିତ?", opts:["ଓଡ଼ିଆ ମହାଭାରତ","ରାମାୟଣ","ଭାଗବତ","ପଞ୍ଚତନ୍ତ୍ର"], ans:"A"},
+    {sec:"ବିଭାଗ ୨: ଭୀମଙ୍କ ସିଂଘନାଦ ରଡି", q:"୧୪. ଓଡ଼ିଆ ମହାଭାରତର ରଚୟିତା କିଏ?", opts:["ଆଦିକବି ସାରଳା ଦାସ","ଉପେନ୍ଦ୍ର ଭଞ୍ଜ","ଗଙ୍ଗାଧର ମେହେର","ବଳରାମ ଦାସ"], ans:"A"},
+    {sec:"ବିଭାଗ ୨: ଭୀମଙ୍କ ସିଂଘନାଦ ରଡି", q:"୧୫. 'ଭୀମଙ୍କ ସିଂଘନାଦ ରଡି'ରେ କାହାର ଗର୍ଜନ ଶୁଣାଯାଏ?", opts:["ଭୀମଙ୍କର","କର୍ଣ୍ଣଙ୍କର","ଦୁର୍ଯ୍ୟୋଧନଙ୍କର","ଶକୁନିଙ୍କର"], ans:"A"},
+    {sec:"ବିଭାଗ ୨: ଭୀମଙ୍କ ସିଂଘନାଦ ରଡି", q:"୧୬. 'ସିଂଘନାଦ' କହିଲେ କ'ଣ ବୁଝାଏ?", opts:["ସିଂହ ପରି ପ୍ରଚଣ୍ଡ ଗର୍ଜନ ବା ଯୁଦ୍ଧ ଆହ୍ୱାନ","ଧୀର କଥା","ଗୀତ ଗାନ","ପ୍ରାର୍ଥନା"], ans:"A"},
+    {sec:"ବିଭାଗ ୨: ଭୀମଙ୍କ ସିଂଘନାଦ ରଡି", q:"୧୭. ପାଠ ଶୀର୍ଷକରେ ଥିବା 'ରଡି' ଶବ୍ଦର ଅର୍ଥ କ'ଣ?", opts:["ଉଚ୍ଚ ସ୍ୱର ବା ଡାକ","ନୀରବତା","ନଦୀ ଜଳ","ବୃକ୍ଷ ଡାଳ"], ans:"A"},
+    {sec:"ବିଭାଗ ୨: ଭୀମଙ୍କ ସିଂଘନାଦ ରଡି", q:"୧୮. ଭୀମ କେଉଁ ପାଣ୍ଡବ ଭାଇ ଥିଲେ?", opts:["ଦ୍ୱିତୀୟ ପାଣ୍ଡବ","ଜ୍ୟେଷ୍ଠ ପାଣ୍ଡବ","ତୃତୀୟ ପାଣ୍ଡବ","କନିଷ୍ଠ ପାଣ୍ଡବ"], ans:"A"},
+    {sec:"ବିଭାଗ ୨: ଭୀମଙ୍କ ସିଂଘନାଦ ରଡି", q:"୧୯. ମହାକାବ୍ୟରେ ଭୀମଙ୍କ ପ୍ରମୁଖ ବୈଶିଷ୍ଟ୍ୟ କ'ଣ?", opts:["ଅସୀମ ବଳ ଓ ବୀରତ୍ୱ","କେବଳ ବାଦ୍ୟ ବଜାଇବା","ନୀରବ ରହିବା","ବଣିକ ବୃତ୍ତି"], ans:"A"},
+    {sec:"ବିଭାଗ ୨: ଭୀମଙ୍କ ସିଂଘନାଦ ରଡି", q:"୨୦. 'ଭୀମଙ୍କ ସିଂଘନାଦ ରଡି'ରେ କେଉଁ ରସ ପ୍ରଧାନ?", opts:["ବୀର ରସ","ହାସ୍ୟ ରସ","ଶାନ୍ତ ରସ","ଭକ୍ତି ରସ"], ans:"A"},
+    {sec:"ବିଭାଗ ୨: ଭୀମଙ୍କ ସିଂଘନାଦ ରଡି", q:"୨୧. ସାରଳା ଦାସଙ୍କ ମହାଭାରତର ବିଶେଷତ୍ୱ କ'ଣ?", opts:["ଲୋକଭାଷା ଓଡ଼ିଆରେ ଓଜସ୍ୱୀ ମହାକାବ୍ୟ ରଚନା","କେବଳ ସଂସ୍କୃତ ଶ୍ଲୋକ","ଇଂରାଜୀ ଅନୁବାଦ","ଛୋଟ ଗପ"], ans:"A"},
+    {sec:"ବିଭାଗ ୨: ଭୀମଙ୍କ ସିଂଘନାଦ ରଡି", q:"୨୨. ଯୁଦ୍ଧକ୍ଷେତ୍ରରେ ଭୀମଙ୍କ ସିଂଘନାଦର ପ୍ରଭାବ କ'ଣ ହୁଏ?", opts:["ଶତ୍ରୁପକ୍ଷରେ ଭୟ ଓ ଉତ୍ତେଜନା ସୃଷ୍ଟି କରେ","ସମସ୍ତେ ଶୋଇ ଯାଆନ୍ତି","ବର୍ଷା ହୁଏ","ସଙ୍ଗୀତ ବାଜେ"], ans:"A"},
+    {sec:"ବିଭାଗ ୨: ଭୀମଙ୍କ ସିଂଘନାଦ ରଡି", q:"୨୩. ଭୀମ କେଉଁ ବଂଶର ଥିଲେ?", opts:["କୁରୁ ବଂଶର","ଇକ୍ଷ୍ୱାକୁ ବଂଶର","ଯାଦବ ବଂଶର","ସୂର୍ଯ୍ୟ ବଂଶର"], ans:"A"},
+    {sec:"ବିଭାଗ ୨: ଭୀମଙ୍କ ସିଂଘନାଦ ରଡି", q:"୨୪. ଏହି ଅଧ୍ୟାୟ ପଢ଼ିବା ଦ୍ୱାରା ଛାତ୍ରଛାତ୍ରୀମାନେ କ'ଣ ଶିଖନ୍ତି?", opts:["ବୀରତ୍ୱ, ସାହସ ଓ ମହାକାବ୍ୟର ଭାବ ବୁଝିବା","ଗଣିତ ସୂତ୍ର","ଭୂଗୋଳ ମାନଚିତ୍ର","ଇଂରାଜୀ ବ୍ୟାକରଣ"], ans:"A"},
+
+    {sec:"ବିଭାଗ ୩: ରାଘବଙ୍କ ଲଙ୍କା ଯାତ୍ରାନୁକୂଳ", q:"୨୫. 'ରାଘବଙ୍କ ଲଙ୍କା ଯାତ୍ରାନୁକୂଳ'ର କବି କିଏ?", opts:["କବି ସମ୍ରାଟ ଉପେନ୍ଦ୍ର ଭଞ୍ଜ","ଗଙ୍ଗାଧର ମେହେର","ସାରଳା ଦାସ","ଫକୀର ମୋହନ ସେନାପତି"], ans:"A"},
+    {sec:"ବିଭାଗ ୩: ରାଘବଙ୍କ ଲଙ୍କା ଯାତ୍ରାନୁକୂଳ", q:"୨୬. ଏଠାରେ 'ରାଘବ' କାହାକୁ କୁହାଯାଇଛି?", opts:["ପ୍ରଭୁ ରାମଚନ୍ଦ୍ରଙ୍କୁ","ରାବଣଙ୍କୁ","ହନୁମାନଙ୍କୁ","ଲକ୍ଷ୍ମଣଙ୍କୁ"], ans:"A"},
+    {sec:"ବିଭାଗ ୩: ରାଘବଙ୍କ ଲଙ୍କା ଯାତ୍ରାନୁକୂଳ", q:"୨୭. 'ଲଙ୍କା ଯାତ୍ରାନୁକୂଳ' କାହା ସହିତ ସମ୍ପର୍କିତ?", opts:["ଲଙ୍କା ଅଭିଯାନ ପାଇଁ ଯାତ୍ରା ପ୍ରସ୍ତୁତି ଓ ଅନୁକୂଳ ସ୍ଥିତି","ଅଯୋଧ୍ୟା ଫେରିବା","ବନବାସ ଆରମ୍ଭ","ରାଜ୍ୟାଭିଷେକ"], ans:"A"},
+    {sec:"ବିଭାଗ ୩: ରାଘବଙ୍କ ଲଙ୍କା ଯାତ୍ରାନୁକୂଳ", q:"୨୮. ଉପେନ୍ଦ୍ର ଭଞ୍ଜଙ୍କୁ ଓଡ଼ିଆ ସାହିତ୍ୟରେ କେଉଁ ଉପାଧି ମିଳିଛି?", opts:["କବି ସମ୍ରାଟ","ସ୍ୱଭାବ କବି","ବ୍ୟାସ କବି","ପଲ୍ଲୀକବି"], ans:"A"},
+    {sec:"ବିଭାଗ ୩: ରାଘବଙ୍କ ଲଙ୍କା ଯାତ୍ରାନୁକୂଳ", q:"୨୯. ଉପେନ୍ଦ୍ର ଭଞ୍ଜଙ୍କ କବିତାର ପ୍ରମୁଖ ବୈଶିଷ୍ଟ୍ୟ କ'ଣ?", opts:["ଶବ୍ଦାଳଙ୍କାର, ଛନ୍ଦ ଓ କଳାତ୍ମକ ଶୈଳୀ","ସରଳ ଗଦ୍ୟ","ସମ୍ବାଦ ରିପୋର୍ଟ","ଗଣିତ ତାଲିକା"], ans:"A"},
+    {sec:"ବିଭାଗ ୩: ରାଘବଙ୍କ ଲଙ୍କା ଯାତ୍ରାନୁକୂଳ", q:"୩୦. 'ଅନୁକୂଳ' ଶବ୍ଦର ଅର୍ଥ କ'ଣ?", opts:["ସହାୟକ ବା ଶୁଭ ଅବସ୍ଥା","ବିପରୀତ ଅବସ୍ଥା","ବିଳମ୍ବ","ବନ୍ଦ"], ans:"A"},
+    {sec:"ବିଭାଗ ୩: ରାଘବଙ୍କ ଲଙ୍କା ଯାତ୍ରାନୁକୂଳ", q:"୩୧. 'ଯାତ୍ରା' ଶବ୍ଦର ଅର୍ଥ କ'ଣ?", opts:["ଗମନ ବା ଅଭିଯାନ","ନିଦ୍ରା","ଭୋଜନ","ଖେଳ"], ans:"A"},
+    {sec:"ବିଭାଗ ୩: ରାଘବଙ୍କ ଲଙ୍କା ଯାତ୍ରାନୁକୂଳ", q:"୩୨. ଏହି ଅଧ୍ୟାୟ କେଉଁ ମହାକାବ୍ୟର ପ୍ରସଙ୍ଗ ଉପରେ ଆଧାରିତ?", opts:["ରାମାୟଣ","ମହାଭାରତ","ଭାଗବତ","ଚଣ୍ଡି ପୁରାଣ"], ans:"A"},
+    {sec:"ବିଭାଗ ୩: ରାଘବଙ୍କ ଲଙ୍କା ଯାତ୍ରାନୁକୂଳ", q:"୩୩. ରାମଙ୍କ ଲଙ୍କା ଯାତ୍ରାର ମୁଖ୍ୟ ଉଦ୍ଦେଶ୍ୟ କ'ଣ ଥିଲା?", opts:["ସୀତାଙ୍କୁ ଉଦ୍ଧାର ଓ ଧର୍ମ ରକ୍ଷା","ବଣଭୋଜି","ବ୍ୟାପାର","ଶିକାର"], ans:"A"},
+    {sec:"ବିଭାଗ ୩: ରାଘବଙ୍କ ଲଙ୍କା ଯାତ୍ରାନୁକୂଳ", q:"୩୪. ଉପେନ୍ଦ୍ର ଭଞ୍ଜ ଓଡ଼ିଆ ସାହିତ୍ୟର କେଉଁ ଯୁଗର ପ୍ରତିନିଧି?", opts:["ରୀତି ଯୁଗ","ଆଧୁନିକ ଯୁଗ","ପ୍ରାଚୀନ ଯୁଗ","ସ୍ୱାଧୀନତୋତ୍ତର ଯୁଗ"], ans:"A"},
+    {sec:"ବିଭାଗ ୩: ରାଘବଙ୍କ ଲଙ୍କା ଯାତ୍ରାନୁକୂଳ", q:"୩୫. କଠିନ ଶବ୍ଦର ଅର୍ଥ ଜାଣିଲେ କବିତା ବୁଝିବାରେ କ'ଣ ସୁବିଧା ହୁଏ?", opts:["କାବ୍ୟର ମୂଳ ଭାବ ସହଜରେ ବୁଝାପଡ଼େ","ଭୁଲ୍ ହୁଏ","ସମୟ ନଷ୍ଟ ହୁଏ","ଅର୍ଥ ବଦଳେ"], ans:"A"},
+    {sec:"ବିଭାଗ ୩: ରାଘବଙ୍କ ଲଙ୍କା ଯାତ୍ରାନୁକୂଳ", q:"୩୬. ପରୀକ୍ଷାରେ ଏହି ଅଧ୍ୟାୟରୁ କେଉଁ ପ୍ରକାର ପ୍ରଶ୍ନ ଆସିପାରେ?", opts:["ଶବ୍ଦାର୍ଥ, ଅର୍ଥ ବୁଝାମଣା ଓ ସଂକ୍ଷିପ୍ତ ପ୍ରଶ୍ନ","ଇଂରାଜୀ ଅନୁବାଦ","ଜ୍ୟାମିତି ଆଙ୍କା","ରସାୟନ ସମୀକରଣ"], ans:"A"},
+
+    {sec:"ବିଭାଗ ୪: ମଙ୍ଗଳେ ଅଇଲା ଉଷା ଓ ପରୀକ୍ଷା ପ୍ରସ୍ତୁତି", q:"୩୭. 'ମଙ୍ଗଳେ ଅଇଲା ଉଷା' କବିତାର କବି କିଏ?", opts:["ସ୍ୱଭାବ କବି ଗଙ୍ଗାଧର ମେହେର","ଲକ୍ଷ୍ମୀକାନ୍ତ ମହାପାତ୍ର","ସାରଳା ଦାସ","ମଧୁସୂଦନ ରାଓ"], ans:"A"},
+    {sec:"ବିଭାଗ ୪: ମଙ୍ଗଳେ ଅଇଲା ଉଷା ଓ ପରୀକ୍ଷା ପ୍ରସ୍ତୁତି", q:"୩୮. 'ଉଷା' ଶବ୍ଦର ଅର୍ଥ କ'ଣ?", opts:["ପ୍ରଭାତ / ସକାଳର ଆଲୋକ","ରାତ୍ରି","ସନ୍ଧ୍ୟା","ମେଘ"], ans:"A"},
+    {sec:"ବିଭାଗ ୪: ମଙ୍ଗଳେ ଅଇଲା ଉଷା ଓ ପରୀକ୍ଷା ପ୍ରସ୍ତୁତି", q:"୩୯. ଗଙ୍ଗାଧର ମେହେର କେଉଁ ଉପାଧିରେ ପରିଚିତ?", opts:["ସ୍ୱଭାବ କବି","କବି ସମ୍ରାଟ","ଉତ୍କଳ ମଣି","ବକିତା କବି"], ans:"A"},
+    {sec:"ବିଭାଗ ୪: ମଙ୍ଗଳେ ଅଇଲା ଉଷା ଓ ପରୀକ୍ଷା ପ୍ରସ୍ତୁତି", q:"୪୦. ପ୍ରଭାତ ଆଗମନ ପ୍ରକୃତିରେ କ'ଣ ଆଣେ?", opts:["ଶୁଭ ଜାଗରଣ, ଆଲୋକ ଓ ନୂଆ ଆଶା","ଘନ ଅନ୍ଧକାର","ଶୀତ ଝଡ଼","ନିରାଶା"], ans:"A"},
+    {sec:"ବିଭାଗ ୪: ମଙ୍ଗଳେ ଅଇଲା ଉଷା ଓ ପରୀକ୍ଷା ପ୍ରସ୍ତୁତି", q:"୪୧. ଗଙ୍ଗାଧର ମେହେରଙ୍କ କବିତା ମୁଖ୍ୟତଃ କାହାକୁ ଚିତ୍ରଣ କରେ?", opts:["ପ୍ରକୃତି ଓ ଗ୍ରାମ୍ୟ ଜୀବନର ସୌନ୍ଦର୍ଯ୍ୟ","ସହରୀ ବଜାର","କଳକାରଖାନା","ଯୁଦ୍ଧାସ୍ତ୍ର"], ans:"A"},
+    {sec:"ବିଭାଗ ୪: ମଙ୍ଗଳେ ଅଇଲା ଉଷା ଓ ପରୀକ୍ଷା ପ୍ରସ୍ତୁତି", q:"୪୨. 'ମଙ୍ଗଳେ' ଶବ୍ଦର ଅର୍ଥ କ'ଣ?", opts:["ଶୁଭ ଭାବରେ / ମଙ୍ଗଳମୟ ହୋଇ","ଅଶୁଭରେ","ଦୁଃଖରେ","ରାତିରେ"], ans:"A"},
+    {sec:"ବିଭାଗ ୪: ମଙ୍ଗଳେ ଅଇଲା ଉଷା ଓ ପରୀକ୍ଷା ପ୍ରସ୍ତୁତି", q:"୪୩. ବୋର୍ଡ ପରୀକ୍ଷା ପୂର୍ବରୁ ପୁନରାବୃତ୍ତି କାହିଁକି ଜରୁରୀ?", opts:["ପଢ଼ା ବିଷୟ ସ୍ପଷ୍ଟ ମନେ ରହିବା ଓ ଭୁଲ୍ କମିବା ପାଇଁ","ସମୟ କଟାଇବା ପାଇଁ","ଖାତା ଭରିବା ପାଇଁ","ପୁସ୍ତକ ବନ୍ଦ ରଖିବା ପାଇଁ"], ans:"A"},
+    {sec:"ବିଭାଗ ୪: ମଙ୍ଗଳେ ଅଇଲା ଉଷା ଓ ପରୀକ୍ଷା ପ୍ରସ୍ତୁତି", q:"୪୪. ପରୀକ୍ଷା ହଲ୍‌ରେ ପ୍ରଥମେ କ'ଣ କରିବା ଉଚିତ?", opts:["ପ୍ରଶ୍ନପତ୍ର ଶାନ୍ତ ମନରେ ପଢ଼ି ସମୟ ଭାଗ କରିବା","ତରବରରେ ଲେଖିବା","ପଛକୁ ଚାହିଁବା","ପ୍ରଶ୍ନ ନ ପଢ଼ିବା"], ans:"A"},
+    {sec:"ବିଭାଗ ୪: ମଙ୍ଗଳେ ଅଇଲା ଉଷା ଓ ପରୀକ୍ଷା ପ୍ରସ୍ତୁତି", q:"୪୫. ପରୀକ୍ଷା ଚାପ କମାଇବା ପାଇଁ କେଉଁ ଅଭ୍ୟାସ ଭଲ?", opts:["ଧୀରେ ଧୀରେ ନିଶ୍ୱାସ ନେଇ ଶାନ୍ତ ରହିବା","ଅଧିକ ଚିନ୍ତା କରିବା","ରାତିସାରା ନ ଶୋଇବା","ଭୟଭୀତ ହେବା"], ans:"A"},
+    {sec:"ବିଭାଗ ୪: ମଙ୍ଗଳେ ଅଇଲା ଉଷା ଓ ପରୀକ୍ଷା ପ୍ରସ୍ତୁତି", q:"୪୬. ଦୀର୍ଘ ଉତ୍ତର ଲେଖିବା ବେଳେ କେଉଁଥିରେ ଧ୍ୟାନ ଦେବା ଉଚିତ?", opts:["ମୁଖ୍ୟ ପଏଣ୍ଟ, ସ୍ପଷ୍ଟ ଭାଷା ଓ ସଫା ହସ୍ତାକ୍ଷର","ଅଯଥା ଲମ୍ବା କଥା","ଅସମ୍ପୃକ୍ତ ଉତ୍ତର","ଅସ୍ପଷ୍ଟ ଅକ୍ଷର"], ans:"A"},
+    {sec:"ବିଭାଗ ୪: ମଙ୍ଗଳେ ଅଇଲା ଉଷା ଓ ପରୀକ୍ଷା ପ୍ରସ୍ତୁତି", q:"୪୭. ଓଡ଼ିଆ ଦରଖାସ୍ତ ଲେଖିବାରେ କ'ଣ ରହିବା ଦରକାର?", opts:["ଉପଯୁକ୍ତ ସମ୍ବୋଧନ, ସ୍ପଷ୍ଟ ବିଷୟ ଓ ବିନମ୍ର ଶେଷ","ଅସଭ୍ୟ ଶବ୍ଦ","ତାରିଖ ନ ଥିବା","ଅଯଥା ଚିହ୍ନ"], ans:"A"},
+    {sec:"ବିଭାଗ ୪: ମଙ୍ଗଳେ ଅଇଲା ଉଷା ଓ ପରୀକ୍ଷା ପ୍ରସ୍ତୁତି", q:"୪୮. ରଚନା ଲେଖାର ମୁଖ୍ୟ ତିନି ଅଂଶ କ'ଣ?", opts:["ଉପକ୍ରମ, ବିଷୟବସ୍ତୁ ଓ ଉପସଂହାର","କେବଳ ଶୀର୍ଷକ","କେବଳ ଶେଷ ଧାଡ଼ି","କେବଳ ଉଦାହରଣ"], ans:"A"},
+    {sec:"ବିଭାଗ ୪: ମଙ୍ଗଳେ ଅଇଲା ଉଷା ଓ ପରୀକ୍ଷା ପ୍ରସ୍ତୁତି", q:"୪୯. ଉତ୍ତର ଖାତା ଜମା କରିବା ପୂର୍ବରୁ କ'ଣ ଯାଞ୍ଚ କରିବା ଉଚିତ?", opts:["ରୋଲ୍ ନମ୍ବର ଓ କୌଣସି ପ୍ରଶ୍ନ ଛାଡ଼ିଯାଇ ନାହିଁ ତ","ଖାତା ଚିରିବା","ଉତ୍ତର କାଟିବା","ଖାତା ବଦଳାଇବା"], ans:"A"},
+    {sec:"ବିଭାଗ ୪: ମଙ୍ଗଳେ ଅଇଲା ଉଷା ଓ ପରୀକ୍ଷା ପ୍ରସ୍ତୁତି", q:"୫୦. ନିୟମିତ ମକ୍ ଟେଷ୍ଟ ଅଭ୍ୟାସ ଦ୍ୱାରା ଛାତ୍ରଛାତ୍ରୀଙ୍କୁ କ'ଣ ଫାଇଦା ହୁଏ?", opts:["ଆତ୍ମବିଶ୍ୱାସ, ସମୟ ପରିଚାଳନା ଓ ସଠିକ୍ ଉତ୍ତର ଦେବାର ଅଭ୍ୟାସ ବଢ଼େ","ପରୀକ୍ଷା ଭୟ ବଢ଼େ","ପଢ଼ା କମେ","ମାର୍କ କମେ"], ans:"A"}
+  ];
+
+  var box = document.getElementById("milOdia50QuestionsBox");
+  if (!box) return;
+  box.innerHTML = "";
+
+  var lastSec = "";
+  var keys = ["A", "B", "C", "D"];
+
+  for (var i = 0; i < qData.length; i++) {
+    var item = qData[i];
+    var qNo = i + 1;
+
+    if (item.sec !== lastSec) {
+      lastSec = item.sec;
+      var secDiv = document.createElement("div");
+      secDiv.style.cssText = "background:#1e3a8a;color:#ffffff;padding:10px 14px;border-radius:7px;margin:18px 0 10px 0;font-size:16px;font-weight:bold;";
+      secDiv.textContent = lastSec;
+      box.appendChild(secDiv);
+    }
+
+    var card = document.createElement("div");
+    card.style.cssText = "background:#ffffff;border:1px solid #cbd5e1;border-radius:8px;padding:13px;margin-bottom:11px;";
+
+    var qText = document.createElement("div");
+    qText.style.cssText = "font-weight:bold;font-size:15.5px;color:#111827;margin-bottom:8px;";
+    qText.textContent = item.q;
+    card.appendChild(qText);
+
+    for (var j = 0; j < item.opts.length; j++) {
+      var lbl = document.createElement("label");
+      lbl.style.cssText = "display:block;padding:7px 10px;margin-bottom:6px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;cursor:pointer;font-size:14.5px;color:#1e293b;";
+
+      var rdo = document.createElement("input");
+      rdo.type = "radio";
+      rdo.name = "mo50_q_" + qNo;
+      rdo.value = keys[j];
+      rdo.style.cssText = "margin-right:8px;cursor:pointer;";
+
+      var txt = document.createElement("span");
+      txt.textContent = "(" + keys[j] + ") " + item.opts[j];
+
+      lbl.appendChild(rdo);
+      lbl.appendChild(txt);
+      card.appendChild(lbl);
+    }
+
+    box.appendChild(card);
+  }
+
+  window.milOdia50Submit = function() {
+    var total = qData.length;
+    var correct = 0;
+    var attempted = 0;
+    var s1 = 0, s2 = 0, s3 = 0, s4 = 0;
+    var keySummary = "";
+
+    for (var i = 0; i < total; i++) {
+      var qNo = i + 1;
+      var checked = document.querySelector('input[name="mo50_q_' + qNo + '"]:checked');
+      var chosen = checked ? checked.value : null;
+      var ok = chosen === qData[i].ans;
+
+      if (checked) {
+        attempted++;
+        if (ok) {
+          correct++;
+          if (qNo <= 12) s1++;
+          else if (qNo <= 24) s2++;
+          else if (qNo <= 36) s3++;
+          else s4++;
+        }
+      }
+
+      var markText = chosen ? (ok ? "✓" : "✗ (" + chosen + ")") : "(—)";
+      var colBg = ok ? "#ecfdf5" : "#fef2f2";
+      var colBd = ok ? "#10b981" : "#ef4444";
+      var colTx = ok ? "#065f46" : "#991b1b";
+
+      keySummary +=
+        '<span style="display:inline-block;width:112px;margin:4px;padding:6px 8px;border-radius:6px;background:' + colBg + ';border:1px solid ' + colBd + ';color:' + colTx + ';font-weight:bold;font-size:13.5px;text-align:center;">' +
+          qNo + ". " + qData[i].ans + " " + markText +
+        '</span>';
+    }
+
+    var wrong = attempted - correct;
+    var skipped = total - attempted;
+    var percent = ((correct / total) * 100).toFixed(1);
+    var pass = parseFloat(percent) >= 80;
+
+    var resBox = document.getElementById("milOdia50ResultBox");
+    resBox.style.display = "block";
+    resBox.style.borderColor = pass ? "#059669" : "#dc2626";
+    resBox.style.background = pass ? "#ecfdf5" : "#fef2f2";
+
+    resBox.innerHTML =
+      '<div style="font-size:19px;font-weight:bold;color:' + (pass ? "#065f46" : "#991b1b") + ';margin-bottom:10px;">' +
+        (pass ? "ସ୍କୋର କାର୍ଡ — ଉତ୍ତମ ପ୍ରସ୍ତୁତି (୮୦%+)" : "ସ୍କୋର କାର୍ଡ — ଆହୁରି ଅଭ୍ୟାସ କରନ୍ତୁ (୪୦/୫୦ ଲକ୍ଷ୍ୟ)") +
+      '</div>' +
+      '<div style="background:#ffffff;padding:12px;border-radius:8px;border:1px solid #cbd5e1;margin-bottom:12px;">' +
+        '<b>ମୋଟ ମାର୍କ:</b> ' + correct + ' / ' + total + ' &nbsp;|&nbsp; ' +
+        '<b>ଶତକଡ଼ା:</b> ' + percent + '%<br>' +
+        '<b>ଠିକ୍:</b> ' + correct + ' &nbsp;|&nbsp; ' +
+        '<b>ଭୁଲ୍:</b> ' + wrong + ' &nbsp;|&nbsp; ' +
+        '<b>ଛାଡ଼ିଥିବା:</b> ' + skipped +
+      '</div>' +
+      '<div style="background:#ffffff;padding:12px;border-radius:8px;border:1px solid #cbd5e1;margin-bottom:12px;">' +
+        '<b>ବିଭାଗ ଅନୁଯାୟୀ ମାର୍କ:</b><br>' +
+        '• ବନ୍ଦେ ଉତ୍କଳ ଜନନୀ: <b>' + s1 + ' / ୧୨</b><br>' +
+        '• ଭୀମଙ୍କ ସିଂଘନାଦ ରଡି: <b>' + s2 + ' / ୧୨</b><br>' +
+        '• ରାଘବଙ୍କ ଲଙ୍କା ଯାତ୍ରାନୁକୂଳ: <b>' + s3 + ' / ୧୨</b><br>' +
+        '• ମଙ୍ଗଳେ ଅଇଲା ଉଷା ଓ ପ୍ରସ୍ତୁତି: <b>' + s4 + ' / ୧୪</b>' +
+      '</div>' +
+      '<div style="background:#ffffff;padding:12px;border-radius:8px;border:1px solid #1e3a8a;">' +
+        '<div style="font-weight:bold;color:#1e3a8a;margin-bottom:8px;">ଉତ୍ତର ତାଲିକା (Answer Key)</div>' +
+        '<div>' + keySummary + '</div>' +
+      '</div>';
+
+    resBox.scrollIntoView({ behavior: "smooth" });
+  };
+
+  window.milOdia50Reset = function() {
+    var radios = document.querySelectorAll('#milOdia50QuestionsBox input[type="radio"]');
+    for (var i = 0; i < radios.length; i++) {
+      radios[i].checked = false;
+    }
+    var resBox = document.getElementById("milOdia50ResultBox");
+    if (resBox) {
+      resBox.style.display = "none";
+      resBox.innerHTML = "";
+    }
+  };
+})();
+</script>
